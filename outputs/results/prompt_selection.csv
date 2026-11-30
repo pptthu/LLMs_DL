@@ -1,7 +1,7 @@
 template,mode,accuracy,unparsed_rate,time_s
-vi_nhan_en,zero_shot,0.84,0.0,3.6
-vi_nhan_en,few_shot,0.905,0.0,6.9
-vi_nhan_vi,zero_shot,0.845,0.0,4.6
-vi_nhan_vi,few_shot,0.905,0.0,10.2
-en_nhan_en,zero_shot,0.825,0.0,3.6
-en_nhan_en,few_shot,0.87,0.0,6.6
+vi_nhan_en,zero_shot,0.84,0.0,4.0
+vi_nhan_en,few_shot,0.905,0.0,7.7
+vi_nhan_vi,zero_shot,0.845,0.0,5.1
+vi_nhan_vi,few_shot,0.905,0.0,10.9
+en_nhan_en,zero_shot,0.825,0.0,3.8
+en_nhan_en,few_shot,0.87,0.0,7.1
