@@ -6,6 +6,18 @@
 
 ---
 
+## 20261130_132306_normal — normal run với nhãn tay v2 (**lần chạy chính thức mới**)
+
+- Người chạy: Toàn | Kaggle, GPU T4 x2 | 43.2 phút, 196 cell, 0 output lỗi | log: **chưa có** ở `outputs/logs/` (chưa tải file từ Kaggle); số dưới đây đọc từ output lưu trong `notebook/llm_presentation.ipynb`. `outputs/` vẫn là run `20261129_003355_normal`.
+- Kaggle version 19 (công khai) là Quick Save, API công khai không trả `outputs.zip` (thử 30/11).
+- Metric tự động trùng run 29/11: Accuracy 0.899 / 0.923, RAG EM 0 → 0.2 và F1 0.007 → 0.395, IFEval 0.25 / 0.40, HumanEval 0.561. 72/72 output có nhãn tay trùng output người đã đọc.
+- DeepEval (206 lần gọi, 1.3 phút, 0 lỗi): Answer Relevancy 0.444 → 0.806, Hallucination 0.889 → 0.833, Faithfulness 0.889; 9.1 Hallucination 0.60 / 0.60; Bias 0.85.
+- G-Eval (4,226 lần gọi cộng dồn, 18.0 phút, 0 lỗi, σ TB 0.024, lớn nhất 0.286): mục 1 Correctness 1.00 / 0.86 / 0.975; mục 5 Instruction following 0.12 / 0.99; mục 8 Correctness 0.167 → 0.599, Semantic 0.167 → 0.539, Completeness 0.158 → 0.554; 9.1 0.207 / 0.229; 9.3 0.00 / 0.063.
+- Khớp nhãn tay v2: mục 8 Answer Relevancy 22/36, Hallucination 31/36, Faithfulness 14/18, Correctness 34/36, Semantic 34/36, Completeness 36/36; 9.1 Hallucination 25/30, Correctness 29/30; 9.3 6/6.
+- Hiệu quả: TTFT 0.045–0.046 s, latency 2.31 / 3.48 / 8.47 s, ≈ 26 token/s; 9.5 ở 8,192 token 9.336 s, 10.42 GiB.
+
+---
+
 ## 20261129_021918_local — chạy lại cell 10.3e → 10.6 với nhãn tay v2 (không gọi model, không gọi giám khảo)
 
 - Người chạy: AI (Claude Code) theo yêu cầu của Toàn | máy cá nhân, venv ngoài repo (pandas, matplotlib) | đọc `outputs/results/` của run `20261129_003355_normal`; exec nguyên code cell 10.3e, 10.4, 10.5c, E1–E14, 10.6 | log: `outputs/logs/20261129_021918_local/`
