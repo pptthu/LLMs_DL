@@ -1,7 +1,7 @@
 # Phân tích lỗi — zero-shot vs few-shot trên UIT-VSFC (v2)
 
 - **Created**: 2026-11-19 (Toàn, AI hỗ trợ) · Trạng thái: **Duyệt: Toàn, 2026-11-19** (AI gán nháp, Toàn đọc lại từng câu và sửa)
-- Lần chạy: `20261121_010447_normal` (Kaggle T4); số liệu trùng run cũ `20261119_150356_normal` (bản v1, giữ nguyên). Số liệu lấy từ `outputs/results/icl_metrics.json`, `icl_zero_shot.csv`, `icl_few_shot.csv`, `error_analysis_sample.csv`.
+- Lần chạy: `20261121_010447_normal` (Kaggle T4); số liệu trùng run cũ `20261119_150356_normal` (bản v1, giữ nguyên) và run chính thức `20261130_194352_normal` (đối chiếu 30/11). Số liệu lấy từ `outputs/results/icl_metrics.json`, `icl_zero_shot.csv`, `icl_few_shot.csv`, `error_analysis_sample.csv`.
 - Code: notebook phần 10, cell 10.1–10.3. Nhóm lỗi gán trong `MANUAL_ERROR_GROUPS` (cell 10.3).
 
 ## 1. Thiết lập

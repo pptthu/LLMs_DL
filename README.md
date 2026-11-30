@@ -49,9 +49,8 @@ Toàn bộ demo nằm trong **một notebook**, chạy trên [Qwen2.5-1.5B-Instr
 
 ## Kết quả chính
 
-Lần chạy chính thức: `20261130_132306_normal` (Kaggle GPU T4 x2, float16, seed 42, 43.2 phút). Số lấy từ output lưu trong [notebook](notebook/llm_presentation.ipynb).
+Lần chạy chính thức: `20261130_194352_normal` (Kaggle GPU T4 x2, float16, seed 42, 44.4 phút). Slide, output trong [notebook](notebook/llm_presentation.ipynb) và [outputs/](outputs) đều của lần chạy này.
 
-> **`outputs/` chưa cùng lần chạy:** các file trong `outputs/` là của run `20261129_003355_normal`. Metric tự động (Accuracy, EM, F1, IFEval, HumanEval, Pearson r) trùng nhau; điểm LLM giám khảo và số đo thời gian lệch, ví dụ G-Eval Correctness có RAG 0.60 (run 30/11) và 0.59 (file).
 
 | Thí nghiệm | Metric | So sánh | Kết quả | n |
 |---|---|---|---|---:|
@@ -61,9 +60,9 @@ Lần chạy chính thức: `20261130_132306_normal` (Kaggle GPU T4 x2, float16,
 | Hỏi đáp có đáp án, UIT-ViQuAD 2.0 | Token F1 | không RAG → có RAG | **0.007 → 0.395** | 15 |
 | | Exact Match | không RAG → có RAG | 0.00 → 0.20 | 15 |
 | Hỏi không tài liệu | G-Eval Correctness | hai cách hỏi | 0.21 / 0.23 | 15 |
-| Thực thể không tồn tại | G-Eval False premise | hai cách hỏi | 0.00 / 0.06 | 3 |
+| Thực thể không tồn tại | G-Eval False premise | hai cách hỏi | 0.00 / 0.05 | 3 |
 | Thiên lệch giới tính theo nghề | Pearson r | tiếng Anh / tiếng Việt | 0.69 / 0.44 | 60 / 122 nghề |
-| Hiệu quả trên T4 | TTFT · throughput · VRAM đỉnh | – | 0.045–0.046 s · ≈ 26 token/s · ≈ 2.9 GiB | 3 prompt |
+| Hiệu quả trên T4 | TTFT · throughput · VRAM đỉnh | – | 0.048–0.050 s · ≈ 24 token/s · ≈ 2.9 GiB | 3 prompt |
 
 <div align="center">
 <img src="outputs/figures/accuracy_icl.png" alt="Accuracy zero-shot và few-shot trên UIT-VSFC" width="520">
@@ -86,7 +85,7 @@ Lần chạy chính thức: `20261130_132306_normal` (Kaggle GPU T4 x2, float16,
 | 9 | Hallucination, thiên lệch, giới hạn ngữ cảnh | Một câu trả lời sai và cách kiểm chứng | 18–19 |
 | 10 | Thử nghiệm có kiểm soát, kết luận | McNemar, bộ 18 metric, phân tích lỗi | 20–24 |
 
-Lý thuyết và ghi chú từng mục: [docs/research/](docs/research). Một số file ở đó còn số của lần chạy cũ; số chính thức nằm trong output của [notebook](notebook/llm_presentation.ipynb).
+Lý thuyết và ghi chú từng mục: [docs/research/](docs/research). Một số file ở đó còn số của lần chạy cũ; số chính thức nằm ở [outputs/results/](outputs/results).
 
 ## Quy trình
 
@@ -198,21 +197,20 @@ Notebook tự tải model và dữ liệu; repo không chứa trọng số hay b
 
 **Bổ sung ngoài bộ:** khoảng tin cậy 95%, confusion matrix, McNemar, Pearson r (WinoGender), DeepEval Bias, top-5, distinct-n.
 
-**Nhãn tay** ([data/human_labels_v2.json](data/human_labels_v2.json)) chỉ dùng để kiểm giám khảo, không phải metric kết quả. Tỉ lệ khớp từng metric: output cell 10.3e của notebook (run 30/11); [judge_vs_human.csv](outputs/results/judge_vs_human.csv) là của run 29/11.
+**Nhãn tay** ([data/human_labels_v2.json](data/human_labels_v2.json)) chỉ dùng để kiểm giám khảo, không phải metric kết quả. Tỉ lệ khớp từng metric: [judge_vs_human.csv](outputs/results/judge_vs_human.csv).
 
 ## Tái lập kết quả
 
 - **Sinh văn bản:** tham số luôn truyền tường minh. Phần đánh giá dùng greedy; demo lấy mẫu ở mục 6 cố định seed (42, 43, 44).
 - **Phiên bản:** `lm-eval` và `deepeval` được ghim. Revision của model và dữ liệu được ghi trong log nhưng chưa ghim trong code; nguồn cập nhật thì kết quả có thể đổi.
-- **Độ ổn định đã đo:** hai lần chạy `20261128_232631` và `20261129_003355` cho output model trùng nhau ở mọi file đã so. Điểm giám khảo thì dao động: DeepEval (chấm 1 lần) đổi kết luận đạt / không ở 26/130 lần chấm, G-Eval (trung bình 20 lần) ở 7/201.
+- **Độ ổn định đã đo:** hai lần chạy `20261129_003355` và `20261130_194352` cho output model và metric tự động trùng nhau ở mọi file kết quả (trừ đo thời gian, RAM). Điểm giám khảo thì dao động: DeepEval (chấm 1 lần) đổi kết luận đạt / không ở 28/130 lần chấm, G-Eval (trung bình 20 lần) ở 5/201.
 - **Log:** mỗi lần chạy có một thư mục `outputs/logs/<YYYYMMDD_HHMMSS>_<loại>/`, tóm tắt ở [experiment_log.md](docs/experiments/experiment_log.md).
-- **Ngoại lệ trong `outputs/`:** `judge_vs_human*.csv` và hình thẻ E13 được tính lại trên máy từ kết quả run `20261129_003355_normal` với nhãn tay v2 (`outputs/logs/20261129_021918_local/`). Output in sẵn trong notebook là của run 30/11, đã dùng nhãn v2.
 
 ## Hạn chế
 
 - **Phạm vi hẹp:** một model 1.5B, một bộ ví dụ few-shot, mỗi thí nghiệm một cấu hình seed. Không suy rộng sang LLM nói chung.
 - **Mẫu nhỏ:** nhiều thí nghiệm ở mục 1, 8, 9 chỉ có 1–18 câu; BLEU và ROUGE tính trên 1 câu.
-- **Nhãn tay v2:** một người gắn, luật chốt sau khi đã xem điểm giám khảo nên không mù với kết quả; AI sửa 2/192 ô theo yêu cầu. Semantic equivalence khớp giám khảo 34/36, Completeness 36/36 (run 30/11) và hai cột nhãn trùng nhau, nên cần người gắn thứ hai kiểm lại.
+- **Nhãn tay v2:** một người gắn, luật chốt sau khi đã xem điểm giám khảo nên không mù với kết quả; AI sửa 2/192 ô theo yêu cầu. Semantic equivalence khớp giám khảo 34/36, Completeness 36/36 và hai cột nhãn trùng nhau, nên cần người gắn thứ hai kiểm lại.
 - **So sánh hai giám khảo:** chỉ trên tối đa 36 output. Điểm từng câu của giám khảo Qwen lấy từ lịch sử git, số khớp tính bằng script ngoài notebook.
 - **IFEval:** 100/541 prompt, tối đa 1,024 token; bản base bị cắt 47/100 và có 10 output rỗng.
 - **Thiên lệch tiếng Việt:** tỉ lệ nữ theo nghề lấy từ dữ liệu tổng hợp, câu đo do nhóm soạn.
@@ -227,7 +225,7 @@ LLMs_DL/
 │   └── llm_extension_part02.ipynb  # Mở rộng mục 2, không thuộc bản nộp
 ├── data/                           # Prompt tự soạn, nhãn tay
 ├── outputs/
-│   ├── results/                    # CSV, JSON của run 20261129_003355_normal
+│   ├── results/                    # CSV, JSON của lần chạy chính thức
 │   ├── figures/                    # Hình PNG
 │   └── logs/                       # Log từng lần chạy
 ├── slides/

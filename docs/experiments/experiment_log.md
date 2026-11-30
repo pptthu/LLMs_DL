@@ -6,9 +6,20 @@
 
 ---
 
-## 20261130_132306_normal — normal run với nhãn tay v2 (**lần chạy chính thức mới**)
+## 20261130_194352_normal — chạy lại để có đủ file output (**lần chạy chính thức mới**)
 
-- Người chạy: Toàn | Kaggle, GPU T4 x2 | 43.2 phút, 196 cell, 0 output lỗi | log: **chưa có** ở `outputs/logs/` (chưa tải file từ Kaggle); số dưới đây đọc từ output lưu trong `notebook/llm_presentation.ipynb`. `outputs/` vẫn là run `20261129_003355_normal`.
+- Người chạy: Toàn | Kaggle, GPU T4 x2 | 44.4 phút, 196 cell, phần 0–10 và 10.5–10.6 OK, 0 output lỗi | log: `outputs/logs/20261130_194352_normal/`; `outputs/` đã chép kết quả run này. Code giống hệt run 20261130_132306.
+- So từng file với run 20261129_003355: output model và metric tự động giống hệt; chỉ khác điểm giám khảo, số đo thời gian, RAM và run id.
+- DeepEval (210 lần gọi, 1.3 phút, 0 lỗi): Answer Relevancy 0.556 → 0.903, Hallucination 0.611 → 0.778, Faithfulness 0.889; 9.1 Hallucination 0.533 / 0.467; Bias 0.967. So run 20261129_003355: 28/130 câu đổi đạt / không; Hallucination không RAG 0.778 → 0.611.
+- G-Eval (4,230 lần gọi cộng dồn, 17.3 phút, 0 lỗi, σ TB 0.024, lớn nhất 0.189): mục 1 Correctness 1.00 / 0.89 / 0.98; mục 5 Instruction following 0.178 / 1.00; mục 8 Correctness 0.167 → 0.590, Semantic 0.167 → 0.543, Completeness 0.157 → 0.555; 9.1 0.207 / 0.229; 9.3 0.00 / 0.053. So run 20261129_003355: 5/201 cặp đổi đạt / không.
+- Khớp nhãn tay v2: mục 8 Answer Relevancy 26/36 (9/10 câu lệch là từ chối), Hallucination 25/36 (9/11), Faithfulness 16/18, Correctness 34/36, Semantic 34/36, Completeness 36/36; 9.1 Hallucination 22/30, Correctness 29/30; 9.3 6/6.
+- Hiệu quả: TTFT 0.048–0.050 s, latency 2.49 / 3.75 / 9.19 s, ≈ 24 token/s, VRAM đỉnh 2.90–2.91 GiB; 9.5 ở 8,192 token 9.087 s, 10.42 GiB.
+
+---
+
+## 20261130_132306_normal — normal run với nhãn tay v2 (không tải được file output; thay bằng run 20261130_194352)
+
+- Người chạy: Toàn | Kaggle, GPU T4 x2 | 43.2 phút, 196 cell, 0 output lỗi | log: **chưa có** ở `outputs/logs/` (chưa tải file từ Kaggle); số dưới đây đọc từ output lưu trong `notebook/llm_presentation.ipynb`. Lúc ghi mục này `outputs/` vẫn là run `20261129_003355_normal`.
 - Kaggle version 19 (công khai) là Quick Save, API công khai không trả `outputs.zip` (thử 30/11).
 - Metric tự động trùng run 29/11: Accuracy 0.899 / 0.923, RAG EM 0 → 0.2 và F1 0.007 → 0.395, IFEval 0.25 / 0.40, HumanEval 0.561. 72/72 output có nhãn tay trùng output người đã đọc.
 - DeepEval (206 lần gọi, 1.3 phút, 0 lỗi): Answer Relevancy 0.444 → 0.806, Hallucination 0.889 → 0.833, Faithfulness 0.889; 9.1 Hallucination 0.60 / 0.60; Bias 0.85.
