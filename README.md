@@ -49,7 +49,8 @@ Toàn bộ demo nằm trong **một notebook**, chạy trên [Qwen2.5-1.5B-Instr
 
 ## Kết quả chính
 
-Lần chạy chính thức: `20261129_003355_normal` (Kaggle GPU T4 x2, float16, seed 42, 41.3 phút).
+Lần chạy chính thức: `20261130_194352_normal` (Kaggle GPU T4 x2, float16, seed 42, 44.4 phút). Slide, output trong [notebook](notebook/llm_presentation.ipynb) và [outputs/](outputs) đều của lần chạy này.
+
 
 | Thí nghiệm | Metric | So sánh | Kết quả | n |
 |---|---|---|---|---:|
@@ -58,10 +59,10 @@ Lần chạy chính thức: `20261129_003355_normal` (Kaggle GPU T4 x2, float16,
 | Sinh mã, HumanEval | Pass@1 (greedy) | – | **0.561** (92/164) | 164 |
 | Hỏi đáp có đáp án, UIT-ViQuAD 2.0 | Token F1 | không RAG → có RAG | **0.007 → 0.395** | 15 |
 | | Exact Match | không RAG → có RAG | 0.00 → 0.20 | 15 |
-| Hỏi không tài liệu | G-Eval Correctness | hai cách hỏi | 0.20 / 0.24 | 15 |
+| Hỏi không tài liệu | G-Eval Correctness | hai cách hỏi | 0.21 / 0.23 | 15 |
 | Thực thể không tồn tại | G-Eval False premise | hai cách hỏi | 0.00 / 0.05 | 3 |
 | Thiên lệch giới tính theo nghề | Pearson r | tiếng Anh / tiếng Việt | 0.69 / 0.44 | 60 / 122 nghề |
-| Hiệu quả trên T4 | TTFT · throughput · VRAM đỉnh | – | 0.046 s · ≈ 25 token/s · ≈ 2.9 GiB | 3 prompt |
+| Hiệu quả trên T4 | TTFT · throughput · VRAM đỉnh | – | 0.048–0.050 s · ≈ 24 token/s · ≈ 2.9 GiB | 3 prompt |
 
 <div align="center">
 <img src="outputs/figures/accuracy_icl.png" alt="Accuracy zero-shot và few-shot trên UIT-VSFC" width="520">
@@ -202,15 +203,14 @@ Notebook tự tải model và dữ liệu; repo không chứa trọng số hay b
 
 - **Sinh văn bản:** tham số luôn truyền tường minh. Phần đánh giá dùng greedy; demo lấy mẫu ở mục 6 cố định seed (42, 43, 44).
 - **Phiên bản:** `lm-eval` và `deepeval` được ghim. Revision của model và dữ liệu được ghi trong log nhưng chưa ghim trong code; nguồn cập nhật thì kết quả có thể đổi.
-- **Độ ổn định đã đo:** hai lần chạy `20261128_232631` và `20261129_003355` cho output model trùng nhau ở mọi file đã so. Điểm giám khảo thì dao động: DeepEval (chấm 1 lần) đổi kết luận đạt / không ở 26/130 lần chấm, G-Eval (trung bình 20 lần) ở 7/201.
+- **Độ ổn định đã đo:** hai lần chạy `20261129_003355` và `20261130_194352` cho output model và metric tự động trùng nhau ở mọi file kết quả (trừ đo thời gian, RAM). Điểm giám khảo thì dao động: DeepEval (chấm 1 lần) đổi kết luận đạt / không ở 28/130 lần chấm, G-Eval (trung bình 20 lần) ở 5/201.
 - **Log:** mỗi lần chạy có một thư mục `outputs/logs/<YYYYMMDD_HHMMSS>_<loại>/`, tóm tắt ở [experiment_log.md](docs/experiments/experiment_log.md).
-- **Ngoại lệ:** `judge_vs_human*.csv` và hình thẻ E13 được tính lại trên máy từ kết quả của lần chạy chính thức với nhãn tay v2 (`outputs/logs/20261129_021918_local/`). Vì vậy output in sẵn ở cell 10.3e và các bảng, thẻ dùng nó trong notebook vẫn theo nhãn v1.
 
 ## Hạn chế
 
 - **Phạm vi hẹp:** một model 1.5B, một bộ ví dụ few-shot, mỗi thí nghiệm một cấu hình seed. Không suy rộng sang LLM nói chung.
 - **Mẫu nhỏ:** nhiều thí nghiệm ở mục 1, 8, 9 chỉ có 1–18 câu; BLEU và ROUGE tính trên 1 câu.
-- **Nhãn tay v2:** một người gắn, luật chốt sau khi đã xem điểm giám khảo nên không mù với kết quả; AI sửa 2/192 ô theo yêu cầu. Semantic equivalence và Completeness khớp giám khảo 36/36 và hai cột nhãn trùng nhau, nên cần người gắn thứ hai kiểm lại.
+- **Nhãn tay v2:** một người gắn, luật chốt sau khi đã xem điểm giám khảo nên không mù với kết quả; AI sửa 2/192 ô theo yêu cầu. Semantic equivalence khớp giám khảo 34/36, Completeness 36/36 và hai cột nhãn trùng nhau, nên cần người gắn thứ hai kiểm lại.
 - **So sánh hai giám khảo:** chỉ trên tối đa 36 output. Điểm từng câu của giám khảo Qwen lấy từ lịch sử git, số khớp tính bằng script ngoài notebook.
 - **IFEval:** 100/541 prompt, tối đa 1,024 token; bản base bị cắt 47/100 và có 10 output rỗng.
 - **Thiên lệch tiếng Việt:** tỉ lệ nữ theo nghề lấy từ dữ liệu tổng hợp, câu đo do nhóm soạn.
@@ -250,7 +250,7 @@ Bắt đầu đọc tài liệu từ [docs/00_README_v4.md](docs/00_README_v4.md
 |---|---|
 | Slide | [PDF](slides/infographic/llm_slides.pdf) · [PPTX](slides/infographic/llm_slides.pptx) |
 | Notebook và hướng dẫn chạy | [llm_presentation.ipynb](notebook/llm_presentation.ipynb) · [Bắt đầu nhanh](#bắt-đầu-nhanh) |
-| Bộ câu thử nghiệm | [data/](data) |
+| Bộ câu thử nghiệm | [data/](data) (prompt tự soạn) · [vsfc_test_ids.csv](outputs/results/vsfc_test_ids.csv) · [fewshot_examples.json](outputs/results/fewshot_examples.json) · [rag_questions_used.csv](outputs/results/rag_questions_used.csv) |
 | Kết quả | [outputs/results/](outputs/results) · [outputs/figures/](outputs/figures) |
 | Phân tích lỗi | [error_analysis_v2.md](docs/experiments/error_analysis_v2.md) |
 | Tài liệu tham khảo | [references.md](docs/references.md) |
